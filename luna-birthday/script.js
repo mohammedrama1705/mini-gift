@@ -2006,10 +2006,8 @@
     }
     const safe = escapeHtml(rawText);
     return safe
-      .replace(/(^|\s)_([^_
-]+?)_(?=$|\s|[.,!?])/g, '$1<span class="poetic-underline">$2</span>')
-      .replace(/\*([^*
-]+?)\*/g, '<span class="poetic-italic">$1</span>');
+      .replace(/(^|\s)_([^_\n]+?)_(?=$|\s|[.,!?])/g, '$1<span class="poetic-underline">$2</span>')
+      .replace(/\*([^*\n]+?)\*/g, '<span class="poetic-italic">$1</span>');
   }
 
   function getFinaleSheets() {
