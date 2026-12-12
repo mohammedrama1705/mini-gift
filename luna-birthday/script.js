@@ -2078,8 +2078,15 @@
   }
 
   function populateFunFact() {
-    const ff = CFG.funFactChapter;
-    if (!ff) return;
+    const ff = CFG.funFactChapter || {
+      badge: "FUN FACT • BEHIND THE SCENES",
+      title: "Sedikit Cerita di Balik Web Ini 🛠️",
+      paragraphs: [
+        "Gue ngerjain ini itu selama seminggu terakhir ini, gimana menurut kamu? Semoga hasilnya oke yaaa HAHAHA.",
+        "Gue gatau lu udah pernah dapet kayak gini apa ngga, tapi gue harap ini jadi experience baru buat lu (semoga kwkw).",
+        "Dan semoga apa yang udah gue lakuin sebelum ini juga dapet kesan baik ya buat lu.",
+      ],
+    };
     const badgeEl = document.getElementById("funFactBadge");
     const titleEl = document.getElementById("funFactTitle");
     const bodyEl = document.getElementById("funFactBody");
@@ -2230,5 +2237,6 @@
   initSlotReelDefaults();
   buildWrappedSlides();
   populateFinale();
+  initClosingFlyingPhotos();
   refreshCelenganUI();
 })();

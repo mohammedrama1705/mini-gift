@@ -28,47 +28,62 @@ window.BIRTHDAY_CONFIG = {
       id: "kopi-matcha",
       icon: "☕",
       image: "voucher matcha.jpg",
-      text: "☕ Voucher Traktir Kopi / Matcha (Bebas pilih tempat)",
+      text: "☕ Traktir Kopi / Matcha (Tempat bebas)",
     },
     {
       id: "dengerin-cerita",
       icon: "🎧",
       image: "voucher deeptalk.png",
-      text: "🎧 Voucher Dengerin Cerita 24/7 (Tanpa dipotong)",
+      text: "🎧 Teman Cerita 24/7 (Full dengerin)",
     },
     {
       id: "anti-wacana",
       icon: "🚗",
       image: "voucher jalan.jpg",
-      text: "🚗 Voucher Anti-Wacana (Sekali ajak jalan langsung gas)",
+      text: "🚗 Tiket Jalan Dadakan (Anti-wacana)",
     },
     {
       id: "bebas-ngambek",
       icon: "🛡️",
       image: "",
-      text: "🛡️ Voucher Bebas Ngambek 1x (Kartu sakti anti-debat)",
+      text: "🛡️ Kartu Kebal Ngambek (1x pakai)",
     },
     {
       id: "pilih-film",
       icon: "🎬",
       image: "voucher nonton.jpg",
-      text: "🎬 Voucher Bebas Pilih Film / Playlist",
+      text: "🎬 Bebas Pilih Tontonan (Anti-debat)",
     },
   ],
 
   // ------------------------------------------------------------------------
-  // 3. 4 PERSONALITY LUNA (ganti teks sesuai yang lu rasain tentang dia)
-  // art: storm | sun | ear | dream  (ilustrasi SVG bawaan)
+  // 3. 4 PERSONALITY LUNA (memakai foto dari public/photos/)
   // ------------------------------------------------------------------------
   personalities: [
-    { name: "The Calm Storm", art: "storm",
-      desc: "Kelihatan kalem, padahal lagi nahan capek seharian. Tapi kamu tetap bikin orang di sekitarmu ngerasa baik-baik aja." },
-    { name: "The Sunshine Maker", art: "sun",
-      desc: "Ketawa recehmu bisa nyelamatin suasana paling garing. Satu candaan, dunia langsung ringan lagi." },
-    { name: "The Soft Listener", art: "ear",
-      desc: "Kamu dengerin pake hati. Orang yang cerita ke kamu pulangnya selalu lebih lega." },
-    { name: "The Quiet Dreamer", art: "dream",
-      desc: "Pelan, tapi jalan terus ngejar yang kamu mau. Ngeliat kamu berproses bikin gue bangga." },
+    {
+      name: "The Calm Storm",
+      image: "public/photos/luna-2.jpeg",
+      art: "storm",
+      desc: "Mukanya sih kalem yee.. tapi dalemnya sebenernya galak bangett euyyy AHAHAHAH",
+    },
+    {
+      name: "The Sunshine Maker",
+      image: "public/photos/luna-8.jpeg",
+      art: "sun",
+      desc: "Receh, gampang banget ketawa, n random banget orangnya. Tapi yaa itu kamu, tetep lucu yaaa",
+    },
+    {
+      name: "The Soft Listener",
+      image: "public/photos/luna-3.jpeg",
+      art: "ear",
+      desc: "Kalau orang cerita ke kamu, rasanya beneran diperhatiin, tapi jangan lupa sering-sering ceritaa jugaa yaa kamu juga pantes di dengerr kooo",
+    },
+    {
+      name: "The Quiet Dreamer",
+      image: "public/photos/luna-4.jpeg",
+      art: "dream",
+      desc: "KEBOOOOOOOOOOOOOOOOOOOO AHAHHAHAHAHAHH tapi cantik",
+    },
   ],
 
   // ------------------------------------------------------------------------
@@ -76,18 +91,18 @@ window.BIRTHDAY_CONFIG = {
   // File foto berada di folder /public/photos/
   // ------------------------------------------------------------------------
   scrapbookPhotos: [
-    { src: "public/photos/luna-1.jpeg", caption: "20 & glowing ✨", rotate: -5, tape: true, sticker: "✦" },
-    { src: "public/photos/luna-2.jpeg", caption: "Favorite smile", rotate: 4, tape: false, sticker: "✨" },
-    { src: "public/photos/luna-3.jpeg", caption: "Main character energy", rotate: -3, tape: true, sticker: "" },
-    { src: "public/photos/luna-4.jpeg", caption: "Soft days ♡", rotate: 5, tape: true, sticker: "✧" },
-    { src: "public/photos/luna-5.jpeg", caption: "Candid archive", rotate: -6, tape: false, sticker: "★" },
-    { src: "public/photos/luna-6.jpeg", caption: "Pure sunshine", rotate: 3, tape: true, sticker: "" },
-    { src: "public/photos/luna-7.jpeg", caption: "Little moments", rotate: -4, tape: false, sticker: "✦" },
-    { src: "public/photos/luna-8.jpeg", caption: "Always timeless", rotate: 6, tape: true, sticker: "" },
-    { src: "public/photos/luna-9.jpeg", caption: "Golden hour", rotate: -2, tape: true, sticker: "✨" },
-    { src: "public/photos/luna-10.jpeg", caption: "Unforgettable", rotate: 4, tape: false, sticker: "♡" },
-    { src: "public/photos/luna-11.jpeg", caption: "Good vibes only", rotate: -5, tape: true, sticker: "" },
-    { src: "public/photos/luna-12.jpeg", caption: "Chapter 20 🌙", rotate: 3, tape: true, sticker: "✦" },
+    { src: "public/photos/luna-1.jpeg", caption: "Battery: 1% 🔋", rotate: -5, tape: true, sticker: "✦" },
+    { src: "public/photos/luna-2.jpeg", caption: "Soft & pretty ♡", rotate: 4, tape: false, sticker: "✨" },
+    { src: "public/photos/luna-3.jpeg", caption: "Mukena era 💅", rotate: -3, tape: true, sticker: "" },
+    { src: "public/photos/luna-4.jpeg", caption: "Nap time 💤", rotate: 5, tape: true, sticker: "✧" },
+    { src: "public/photos/luna-5.jpeg", caption: "Coffee date vibe ☕", rotate: -6, tape: false, sticker: "★" },
+    { src: "public/photos/luna-6.jpeg", caption: "Favorite smile ✨", rotate: 3, tape: true, sticker: "" },
+    { src: "public/photos/luna-7.jpeg", caption: "Mini Luna 🤏", rotate: -4, tape: false, sticker: "✦" },
+    { src: "public/photos/luna-8.jpeg", caption: "Chaos energy 🎉", rotate: 6, tape: true, sticker: "" },
+    { src: "public/photos/luna-9.jpeg", caption: "Too cool 😎", rotate: -2, tape: true, sticker: "✨" },
+    { src: "public/photos/luna-10.jpeg", caption: "Fokus pilih menu 🍽️", rotate: 4, tape: false, sticker: "♡" },
+    { src: "public/photos/luna-11.jpeg", caption: "Close-up gemes 👀", rotate: -5, tape: true, sticker: "" },
+    { src: "public/photos/luna-12.jpeg", caption: "Chapter 20 😜", rotate: 3, tape: true, sticker: "✦" },
   ],
 
   // ------------------------------------------------------------------------
@@ -173,6 +188,19 @@ window.BIRTHDAY_CONFIG = {
           { text: "(kode aja dulu)", align: "center" },
         ],
       },
+    ],
+  },
+
+  // ------------------------------------------------------------------------
+  // 6. CHAPTER BARU — FUN FACT / BEHIND THE SCENES
+  // ------------------------------------------------------------------------
+  funFactChapter: {
+    badge: "FUN FACT • BEHIND THE SCENES",
+    title: "Sedikit Cerita di Balik Web Ini 🛠️",
+    paragraphs: [
+      "Gue ngerjain ini itu selama seminggu terakhir ini, gimana menurut kamu? Semoga hasilnya oke yaaa HAHAHA.",
+      "Gue gatau lu udah pernah dapet kayak gini apa ngga, tapi gue harap ini jadi experience baru buat lu (semoga kwkw).",
+      "Dan semoga apa yang udah gue lakuin sebelum ini juga dapet kesan baik ya buat lu.",
     ],
   },
 };
