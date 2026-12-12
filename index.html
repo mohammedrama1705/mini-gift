@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Private Access 🔒</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Dancing Script, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- html2canvas CDN for downloading voucher tickets as PNG -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+    defer
+  ></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-locked">
+  <!-- Animated Pastel Aurora Mesh & Interactive Canvas Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-cream"></div>
+    <div class="mesh-blob blob-pink"></div>
+    <div class="mesh-blob blob-blue"></div>
+    <div class="mesh-blob blob-coral"></div>
+    <div class="mesh-blob blob-lavender"></div>
+  </div>
+  <canvas id="interactiveBgCanvas" aria-hidden="true"></canvas>
+  <div class="floating-decor" id="floatingDecor" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Mute/Unmute Speaker Button -->
+  <button
+    id="musicToggleBtn"
+    class="music-fab is-paused"
+    type="button"
+    aria-label="Mute / Unmute musik latar"
+    title="Matikan / Nyalakan Musik"
+  >
+    <span class="speaker-icon-wrap" aria-hidden="true">
+      <svg class="speaker-svg speaker-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.18" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="speaker-svg speaker-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.12" />
+        <line x1="22" y1="9" x2="16" y2="15" />
+        <line x1="16" y1="9" x2="22" y2="15" />
+      </svg>
+    </span>
+    <span class="music-status-text" id="musicStatusText">Audio</span>
+  </button>
+
+  <!-- Hidden Audio Elements -->
+  <audio id="bgAudio" preload="auto" loop></audio>
+  <audio id="previewAudio" preload="none"></audio>
+
+  <!-- =========================================================
+       3-SECOND LOVE / HEART FILL LOADING TRANSITION
+       ========================================================= -->
+  <div id="loveLoader" class="love-loader" aria-hidden="true">
+    <div class="love-loader-inner">
+      <div class="heart-meter" aria-hidden="true">
+        <svg viewBox="0 0 120 110" class="heart-svg">
+          <defs>
+            <clipPath id="heartClipPath">
+              <path d="M60 100 C60 100 10 68 10 34 C10 16 24 4 40 4 C50 4 57 10 60 17 C63 10 70 4 80 4 C96 4 110 16 110 34 C110 68 60 100 60 100 Z" />
+            </clipPath>
+            <linearGradient id="heartFillGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff6f91" />
+              <stop offset="55%" stop-color="#ff9aa2" />
+              <stop offset="100%" stop-color="#ffc3cf" />
+            </linearGradient>
+          </defs>
+
+          <!-- Background empty heart -->
+          <path
+            d="M60 100 C60 100 10 68 10 34 C10 16 24 4 40 4 C50 4 57 10 60 17 C63 10 70 4 80 4 C96 4 110 16 110 34 C110 68 60 100 60 100 Z"
+            fill="rgba(255, 255, 255, 0.72)"
+            stroke="#ff8da1"
+            stroke-width="3.5"
+          />
+
+          <!-- Rising liquid fill clipped inside heart -->
+          <g clip-path="url(#heartClipPath)">
+            <rect
+              id="heartFillRect"
+              x="0"
+              y="110"
+              width="120"
+              height="110"
+              fill="url(#heartFillGrad)"
+            />
+            <path
+              id="heartWavePath"
+              d="M-20 110 Q 10 102 40 110 T 100 110 T 160 110 L 160 220 L -20 220 Z"
+              fill="rgba(255, 255, 255, 0.24)"
+            />
+          </g>
+
+          <!-- Gloss outline -->
+          <path
+            d="M60 100 C60 100 10 68 10 34 C10 16 24 4 40 4 C50 4 57 10 60 17 C63 10 70 4 80 4 C96 4 110 16 110 34 C110 68 60 100 60 100 Z"
+            fill="none"
+            stroke="#ff758f"
+            stroke-width="3"
+          />
+        </svg>
+        <span class="heart-percent" id="heartPercent">0%</span>
+      </div>
+      <p class="love-loader-title font-script" id="loveLoaderTitle">
+        Mengisi cinta buat Luna...
+      </p>
+      <p class="love-loader-sub" id="loveLoaderSub">Menyiapkan halaman berikutnya ✨</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOCK SCREEN: SIMPLE MINIMALIST PIN GATEKEEPER
+       ========================================================= -->
+  <section id="lockScreen" class="lock-screen" aria-label="Layar Kunci">
+    <div class="lock-envelope-card">
+      <div class="lock-minimal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="3" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+      </div>
+
+      <h1 class="lock-title-minimal">Private Access</h1>
+      <p class="lock-subtitle">Masukkan 4 digit kode.</p>
+
+      <div class="pin-dots" id="pinDots" aria-label="Status PIN">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p class="pin-feedback" id="pinFeedback" role="alert" aria-live="polite"></p>
+
+      <div class="keypad" id="keypad" role="group" aria-label="Keypad angka PIN">
+        <button type="button" class="key-btn" data-digit="1">1</button>
+        <button type="button" class="key-btn" data-digit="2">2</button>
+        <button type="button" class="key-btn" data-digit="3">3</button>
+        <button type="button" class="key-btn" data-digit="4">4</button>
+        <button type="button" class="key-btn" data-digit="5">5</button>
+        <button type="button" class="key-btn" data-digit="6">6</button>
+        <button type="button" class="key-btn" data-digit="7">7</button>
+        <button type="button" class="key-btn" data-digit="8">8</button>
+        <button type="button" class="key-btn" data-digit="9">9</button>
+        <button type="button" class="key-btn key-action" id="clearPinBtn" aria-label="Hapus semua">
+          Reset
+        </button>
+        <button type="button" class="key-btn" data-digit="0">0</button>
+        <button type="button" class="key-btn key-action" id="backspacePinBtn" aria-label="Hapus satu angka">
+          ⌫
+        </button>
+      </div>
+
+      <p class="pin-clue">
+        Clue ada di surat kecil kemarin 👀
+      </p>
+    </div>
+  </section>
+
+  <!-- MATRIX DIGITAL RAIN & PARTICLE MORPHING INTRO OVERLAY -->
+  <div id="matrixIntroOverlay" class="matrix-intro-overlay" aria-hidden="true">
+    <canvas id="matrixIntroCanvas"></canvas>
+  </div>
+
+  <!-- =========================================================
+       PAGED CHAPTER CONTAINER (NO CROSS-CHAPTER SCROLLING)
+       ========================================================= -->
+  <div id="chapterShell" class="chapter-shell" hidden>
+    <!-- Top Chapter Pill -->
+    <div class="chapter-top-bar">
+      <span class="chapter-indicator" id="chapterIndicator">Welcome • 14 Des</span>
+    </div>
+
+    <!-- =======================================================
+         PAGE 1: WELCOME / HERO CHAPTER
+         ======================================================= -->
+    <section class="chapter-page is-active" data-page="welcome" id="pageWelcome">
+      <div class="page-center-wrap">
+        <div class="hero-card">
+          
+          <h1 class="hero-title font-script">
+            Happy Birthday,<br />
+            <span>Luna Yasvir Shaqinah!</span> ✨
+          </h1>
+          <p class="hero-desc">Selamat ulang tahun, Luna. Ada beberapa hal kecil buat kamu di sini.</p>
+          <button type="button" class="primary-chapter-btn" id="goToSlotBtn">
+            Yuk, Mulai →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 2: CHAPTER 01 — MINI SLOT MACHINE & CELENGAN
+         ======================================================= -->
+    <section class="chapter-page casino-stage" data-page="slot" id="pageSlot">
+      <!-- Sweeping Arcade Spotlights & String Lights -->
+      <div class="casino-atmosphere" aria-hidden="true">
+        <div class="spotlight beam-left"></div>
+        <div class="spotlight beam-right"></div>
+        <div class="spotlight beam-center"></div>
+        <div class="casino-festoon" id="casinoFestoon"></div>
+        <div class="casino-float-icons" id="casinoFloatIcons"></div>
+      </div>
+
+      <div class="page-center-wrap">
+        <div class="slot-page-stack">
+          <div class="section-header compact">
+            
+            <h2 class="section-title">Mini Slot Hadiah 🎰</h2>
+            <p class="section-subtitle">Putar 3 kali, kumpulin 3 voucher.</p>
+          </div>
+
+          <div class="slot-cabinet-wrap" id="slotCabinetWrap">
+            <!-- Interactive Casino Pull Lever -->
+            <button
+              type="button"
+              class="slot-lever"
+              id="slotLeverBtn"
+              aria-label="Tarik tuas slot untuk spin"
+              title="Tarik tuas atau tekan SPIN!"
+            >
+              <span class="lever-shaft"></span>
+              <span class="lever-knob"></span>
+            </button>
+
+            <div class="slot-machine-card">
+              <!-- Chasing Casino Bulb Border -->
+              <div class="slot-bulb-border" id="slotBulbBorder" aria-hidden="true"></div>
+
+              <div class="slot-marquee">
+                <span class="marquee-light"></span>
+                <span class="marquee-title">★ LUNA'S LUCKY CASINO ★</span>
+                <span class="marquee-light"></span>
+              </div>
+
+              <div class="slot-window">
+                <div class="slot-reel" id="reel1">
+                  <div class="reel-strip"><span>☕</span><span>🎧</span><span>🚗</span><span>🛡️</span><span>🎬</span></div>
+                </div>
+                <div class="slot-reel" id="reel2">
+                  <div class="reel-strip"><span>🎧</span><span>🚗</span><span>🛡️</span><span>🎬</span><span>☕</span></div>
+                </div>
+                <div class="slot-reel" id="reel3">
+                  <div class="reel-strip"><span>🚗</span><span>🛡️</span><span>🎬</span><span>☕</span><span>🎧</span></div>
+                </div>
+              </div>
+
+              <div class="slot-status-bar">
+                <span id="spinCounterBadge" class="spin-counter">Kesempatan tersisa: 3 / 3</span>
+                <button type="button" id="openCelenganBtn" class="celengan-pill-btn">
+                  🐷 Celengan (<span id="celenganCount">0</span>/3)
+                </button>
+              </div>
+
+              <button id="spinBtn" class="spin-btn" type="button">
+                <span>✨</span>
+                <span id="spinBtnLabel">SPIN HADIAH</span>
+              </button>
+
+              <p id="slotMessage" class="slot-message" aria-live="polite">
+                Tekan SPIN HADIAH atau tarik tuas di samping!
+              </p>
+            </div>
+          </div>
+
+          <div class="chapter-nav-actions">
+            <button
+              type="button"
+              id="goToWrappedBtn"
+              class="primary-chapter-btn"
+              disabled
+            >
+              Selesaikan 3 Spin Dulu (0/3) 🔒
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 3: CHAPTER 02 — 7+7 WRAPPED (SPOTIFY CHROMA SCROLL-DOWN)
+         ======================================================= -->
+    <section class="chapter-page wrapped-page-theme" data-page="wrapped" id="pageWrapped">
+      <!-- Fixed top HUD inside Wrapped -->
+      <div class="wrapped-hud">
+        <div class="wrapped-hud-left">
+          <span id="wrappedHudTitle">✨ LUNA'S 20TH WRAPPED</span>
+        </div>
+        <span class="wrapped-hud-counter" id="wrappedHudCounter">INTRO</span>
+      </div>
+
+      <!-- Vertical Scroll-Down Progress Dots (Right side) -->
+      <div class="wrapped-side-dots" id="wrappedSideDots" aria-label="Navigasi slide Wrapped"></div>
+
+      <!-- Vertical Scroll-Snap Container -->
+      <div class="wrapped-scroll-container" id="wrappedScrollContainer">
+        <!-- Slides injected dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 4: GRAND FINALE — INTIMATE MIDNIGHT SILK LEMBARAN
+         ======================================================= -->
+    <section class="chapter-page finale-intimate-stage" data-page="finale" id="pageFinale">
+      <!-- Moving Midnight Silk / Satin Wave Backdrop -->
+      <div class="silk-backdrop" aria-hidden="true">
+        <div class="silk-wave wave-1"></div>
+        <div class="silk-wave wave-2"></div>
+        <div class="silk-wave wave-3"></div>
+        <div class="silk-dust" id="silkDust"></div>
+      </div>
+
+      <div class="page-center-wrap finale-center-wrap">
+        <div class="finale-stack">
+          
+
+          <!-- Stacked Paper / Lembaran Container -->
+          <div class="lembaran-deck">
+            <div class="lembaran-shadow-layer layer-back-2" aria-hidden="true"></div>
+            <div class="lembaran-shadow-layer layer-back-1" aria-hidden="true"></div>
+
+            <article class="lembaran-sheet" id="letterCard">
+              <div class="lembaran-meta">
+                <span class="lembaran-count" id="lembaranCount">Lembaran 01 / 02</span>
+                <span class="lembaran-date">14 Desember</span>
+              </div>
+
+              <h3 class="lembaran-opening font-serif-italic" id="letterGreeting">
+                Dear Luna Yasvir Shaqinah,
+              </h3>
+
+              <div class="lembaran-lines" id="letterBody"></div>
+
+              <div class="lembaran-bottom-row">
+                <p class="lembaran-signature font-serif-italic" id="letterSignature">
+                  Dari, [NAMA_LO]
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Flip Between Lembaran -->
+          <div class="lembaran-nav">
+            <button type="button" class="lembaran-nav-btn" id="prevSheetBtn" disabled>
+              ← Lembaran Sebelumnya
+            </button>
+            <div class="lembaran-dots" id="lembaranDots"></div>
+            <button type="button" class="lembaran-nav-btn" id="nextSheetBtn">
+              Lembaran Berikutnya →
+            </button>
+          </div>
+
+          <!-- Next Chapter Button -->
+          <div class="finale-next-chapter-wrap">
+            <button type="button" class="primary-chapter-btn" id="goToFunFactBtn">
+              Lanjut ke Chapter Berikutnya →
+            </button>
+          </div>
+
+          <!-- Quiet Utility Actions -->
+          <div class="finale-quiet-actions">
+            <button id="replayConfettiBtn" class="quiet-pill-btn" type="button">
+              ✨ Rayakan
+            </button>
+            <button id="finaleCelenganBtn" class="quiet-pill-btn" type="button">
+              🐷 Cek Celengan
+            </button>
+            <button type="button" class="quiet-pill-btn" id="backToWrappedBtn">
+              ← Kembali ke Chapter Sebelumnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 5: CHAPTER 04 — FUN FACT / BEHIND THE SCENES
+         ======================================================= -->
+    <section class="chapter-page finale-intimate-stage" data-page="funfact" id="pageFunFact">
+      <div class="silk-backdrop" aria-hidden="true">
+        <div class="silk-wave wave-1"></div>
+        <div class="silk-wave wave-2"></div>
+        <div class="silk-wave wave-3"></div>
+      </div>
+
+      <div class="page-center-wrap finale-center-wrap">
+        <div class="funfact-card">
+          <span class="funfact-badge" id="funFactBadge">FUN FACT • BEHIND THE SCENES</span>
+          <h2 class="funfact-title" id="funFactTitle">Sedikit Cerita di Balik Web Ini 🛠️</h2>
+          <div class="funfact-body" id="funFactBody"></div>
+
+          <div class="funfact-actions">
+            <button type="button" class="primary-chapter-btn funfact-violet-btn" id="goToClosingBtn">
+              ✨ Sekali Lagi, Happy Birthday Luna!
+            </button>
+            <div class="finale-quiet-actions">
+              <button type="button" class="quiet-pill-btn" id="funFactCelenganBtn">
+                🐷 Cek Celengan
+              </button>
+              <button type="button" class="quiet-pill-btn" id="backToFinaleBtn">
+                ← Kembali ke Surat
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PAGE 6: CHAPTER 05 — CLOSING FLYING PHOTOS STAGE
+         ======================================================= -->
+    <section class="chapter-page closing-sky-stage" data-page="closing" id="pageClosing">
+      <div class="silk-backdrop" aria-hidden="true">
+        <div class="silk-wave wave-1"></div>
+        <div class="silk-wave wave-2"></div>
+      </div>
+
+      <!-- Flying Photos Field -->
+      <div class="closing-photos-field" id="closingPhotosField" aria-hidden="true"></div>
+
+      <!-- Soft Center Closing Overlay -->
+      <div class="closing-center-overlay">
+        <div class="closing-glass-pill">
+          <p class="closing-eyebrow">THE END • 14 DESEMBER</p>
+          <h2 class="closing-title font-script">Happy 20th Birthday, Luna ✨</h2>
+          <p class="closing-sub">Semoga tahun ini penuh hal-hal baik buat kamu.</p>
+        </div>
+
+        <div class="finale-quiet-actions closing-quiet-bar">
+          <button type="button" class="quiet-pill-btn" id="closingConfettiBtn">
+            ✨ Rayakan
+          </button>
+          <button type="button" class="quiet-pill-btn" id="backToFunFactBtn">
+            ← Kembali
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       POPUP MODAL 1: VOUCHER BARU DIDAPAT (DOWNLOAD & LANJUT)
+       ========================================================= -->
+  <div id="voucherPopupModal" class="modal-backdrop" hidden>
+    <div class="modal-card reward-popup-card" role="dialog" aria-modal="true" aria-labelledby="popupRewardTitle">
+      <p class="popup-eyebrow">🎉 SELAMAT! HADIAH BARU</p>
+      <h3 class="popup-title" id="popupRewardTitle">Kamu Dapat Voucher Spesial!</h3>
+
+      <div id="popupTicketMount" class="popup-ticket-mount"></div>
+
+      <div class="popup-actions">
+        <button type="button" id="popupDownloadBtn" class="popup-btn-download">
+          ⬇️ Download Voucher (.png)
+        </button>
+        <button type="button" id="popupSaveContinueBtn" class="popup-btn-continue">
+          🐷 Simpan ke Celengan & Lanjut →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       POPUP MODAL 2: CELENGAN VOUCHER (LIHAT & DOWNLOAD ULANG)
+       ========================================================= -->
+  <div id="celenganModal" class="modal-backdrop" hidden>
+    <div class="modal-card celengan-modal-card" role="dialog" aria-modal="true" aria-labelledby="celenganModalTitle">
+      <div class="celengan-modal-header">
+        <div>
+          <p class="popup-eyebrow">🐷 CELENGAN HADIAH LUNA</p>
+          <h3 class="popup-title" id="celenganModalTitle">Koleksi Voucher Kamu</h3>
+        </div>
+        <button type="button" id="closeCelenganBtn" class="modal-close-x" aria-label="Tutup celengan">
+          ✕
+        </button>
+      </div>
+
+      <div id="celenganList" class="celengan-list">
+        <p class="celengan-empty">Celengan masih kosong. Putar mesin slot dulu yuk! 🎰</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
