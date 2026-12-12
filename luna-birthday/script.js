@@ -47,10 +47,19 @@
     slot: document.getElementById("pageSlot"),
     wrapped: document.getElementById("pageWrapped"),
     finale: document.getElementById("pageFinale"),
+    funfact: document.getElementById("pageFunFact"),
+    closing: document.getElementById("pageClosing"),
   };
   const goToSlotBtn = document.getElementById("goToSlotBtn");
   const goToWrappedBtn = document.getElementById("goToWrappedBtn");
   const backToWrappedBtn = document.getElementById("backToWrappedBtn");
+  const goToFunFactBtn = document.getElementById("goToFunFactBtn");
+  const backToFinaleBtn = document.getElementById("backToFinaleBtn");
+  const goToClosingBtn = document.getElementById("goToClosingBtn");
+  const closingPhotosField = document.getElementById("closingPhotosField");
+  const closingConfettiBtn = document.getElementById("closingConfettiBtn");
+  const backToFunFactBtn = document.getElementById("backToFunFactBtn");
+  const funFactCelenganBtn = document.getElementById("funFactCelenganBtn");
 
   // Slot Machine & Modals
   const slotCabinetWrap = document.getElementById("slotCabinetWrap");
@@ -517,7 +526,9 @@
     welcome: "Welcome • 14 Des",
     slot: "Chapter 01",
     wrapped: "Chapter 02",
-    finale: "Chapter Terakhir",
+    finale: "Chapter 03 • Surat",
+    funfact: "Bonus Chapter • Fun Fact",
+    closing: "Penutupan • Luna ✨",
   };
 
   let isTransitioning = false;
@@ -582,7 +593,7 @@
       pageEl.classList.toggle("is-active", isTarget);
       if (isTarget) pageEl.scrollTop = 0;
     });
-    document.body.classList.toggle("theme-midnight", targetKey === "finale");
+    document.body.classList.toggle("theme-midnight", targetKey === "finale" || targetKey === "funfact" || targetKey === "closing");
     chapterIndicator.textContent = CHAPTER_LABELS[targetKey] || "";
   }
 
@@ -1021,6 +1032,110 @@
       }
     );
   });
+
+  if (goToFunFactBtn) {
+    goToFunFactBtn.addEventListener("click", () => {
+      navigateWithLoveLoader(
+        "funfact",
+        "Sebentar ya...",
+        "Ada satu fun fact terakhir buat kamu ✨",
+        () => launchPastelConfetti(90)
+      );
+    });
+  }
+
+  if (backToFinaleBtn) {
+    backToFinaleBtn.addEventListener("click", () => {
+      navigateWithLoveLoader(
+        "finale",
+        "Sebentar ya...",
+        "Kembali ke surat ✨"
+      );
+    });
+  }
+
+  if (goToClosingBtn) {
+    goToClosingBtn.addEventListener("click", () => {
+      initClosingFlyingPhotos();
+      navigateWithLoveLoader(
+        "closing",
+        "Happy Birthday, Luna ✨",
+        "Menyiapkan penutupan kecil buat kamu...",
+        () => launchPastelConfetti(110)
+      );
+    });
+  }
+
+  if (closingConfettiBtn) {
+    closingConfettiBtn.addEventListener("click", () => launchPastelConfetti(130));
+  }
+
+  if (backToFunFactBtn) {
+    backToFunFactBtn.addEventListener("click", () => {
+      navigateWithLoveLoader(
+        "funfact",
+        "Sebentar ya...",
+        "Kembali ke halaman sebelumnya ✨"
+      );
+    });
+  }
+
+  let closingInitialized = false;
+  function initClosingFlyingPhotos() {
+    if (closingInitialized || !closingPhotosField) return;
+    closingInitialized = true;
+
+    const photos = Array.isArray(CFG.scrapbookPhotos) && CFG.scrapbookPhotos.length > 0
+      ? CFG.scrapbookPhotos
+      : Array.from({ length: 12 }, (_, i) => ({ src: `public/photos/luna-${i + 1}.jpeg`, caption: "" }));
+
+    // Create 18 floating photo cards across 3 depth lanes so the sky feels alive & continuous
+    const totalCards = 18;
+    const lanes = [8, 22, 38, 54, 70, 82];
+    let html = "";
+
+    for (let i = 0; i < totalCards; i++) {
+      const item = photos[i % photos.length];
+      const depthTier = i % 3; // 0 = far/small, 1 = mid, 2 = near/larger
+      const leftPct = (lanes[i % lanes.length] + ((i * 5) % 9) - 4);
+      const dur = depthTier === 2 ? 15 + (i % 4) * 2 : depthTier === 1 ? 19 + (i % 4) * 2.2 : 24 + (i % 4) * 2.5;
+      const delay = -((i * (dur / totalCards)) * 1.15).toFixed(2);
+      const sway = (i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 12);
+      const rotStart = (i % 2 === 0 ? -1 : 1) * (5 + (i % 4) * 3);
+      const rotEnd = -rotStart * 1.15;
+      const scale = depthTier === 2 ? 1.04 : depthTier === 1 ? 0.88 : 0.72;
+      const opacity = depthTier === 2 ? 0.95 : depthTier === 1 ? 0.82 : 0.65;
+
+      html += `
+        <div
+          class="flying-photo-card tier-${depthTier}"
+          style="
+            left: ${Math.max(3, Math.min(84, leftPct))}%;
+            --dur: ${dur}s;
+            --delay: ${delay}s;
+            --sway: ${sway}px;
+            --rot-a: ${rotStart}deg;
+            --rot-b: ${rotEnd}deg;
+            --card-scale: ${scale};
+            --card-op: ${opacity};
+          "
+        >
+          <div class="flying-photo-frame">
+            <img src="${encodeURI(item.src)}" alt="" loading="eager" />
+          </div>
+        </div>
+      `;
+    }
+
+    closingPhotosField.innerHTML = html;
+  }
+
+  if (funFactCelenganBtn) {
+    funFactCelenganBtn.addEventListener("click", () => {
+      refreshCelenganUI();
+      celenganModal.hidden = false;
+    });
+  }
 
   // ========================================================================
   // CHAPTER 01: MINI SLOT MACHINE + REWARD POPUP + CELENGAN VAULT
@@ -1498,16 +1613,19 @@
       </article>
     `);
 
-    // 1..4: PERSONALITIES
+    // 1..4: PERSONALITIES (SUPPORTS PHOTO OR SVG FALLBACK)
     CFG.personalities.forEach((p, i) => {
       const idx = i + 1;
       const [c1, c2, c3] = CHROMA_THEMES[idx];
+      const visualHtml = p.image
+        ? `<img class="pw-photo" src="${encodeURI(p.image)}" alt="${escapeHtml(p.name)}" />`
+        : `<svg viewBox="0 0 120 150" aria-hidden="true">${PW_ART[p.art] || ""}</svg>`;
       slidesHtml.push(`
         <article class="wrapped-slide" data-slide-idx="${idx}" data-hud="${idx} / 5" style="--c1:${c1};--c2:${c2};--c3:${c3}">
           ${buildChromaAuraHtml(c1, c2, c3, idx)}
           <div class="wrapped-inner"><div class="pw-wrap">
             <p class="pw-top">Luna, umur 20:</p>
-            <div class="pw-frame"><svg viewBox="0 0 120 150" aria-hidden="true">${PW_ART[p.art] || ""}</svg></div>
+            <div class="pw-frame">${visualHtml}</div>
             <h2 class="pw-name">${escapeHtml(p.name)}</h2>
             <p class="pw-desc">${escapeHtml(p.desc)}</p>
           </div></div>
@@ -1888,8 +2006,10 @@
     }
     const safe = escapeHtml(rawText);
     return safe
-      .replace(/(^|\s)_([^_\n]+?)_(?=$|\s|[.,!?])/g, '$1<span class="poetic-underline">$2</span>')
-      .replace(/\*([^*\n]+?)\*/g, '<span class="poetic-italic">$1</span>');
+      .replace(/(^|\s)_([^_
+]+?)_(?=$|\s|[.,!?])/g, '$1<span class="poetic-underline">$2</span>')
+      .replace(/\*([^*
+]+?)\*/g, '<span class="poetic-italic">$1</span>');
   }
 
   function getFinaleSheets() {
@@ -1956,6 +2076,22 @@
   function populateFinale() {
     initSilkDust();
     renderLembaranSheet(0, "none");
+    populateFunFact();
+  }
+
+  function populateFunFact() {
+    const ff = CFG.funFactChapter;
+    if (!ff) return;
+    const badgeEl = document.getElementById("funFactBadge");
+    const titleEl = document.getElementById("funFactTitle");
+    const bodyEl = document.getElementById("funFactBody");
+    if (badgeEl && ff.badge) badgeEl.textContent = ff.badge;
+    if (titleEl && ff.title) titleEl.textContent = ff.title;
+    if (bodyEl && Array.isArray(ff.paragraphs)) {
+      bodyEl.innerHTML = ff.paragraphs
+        .map((p) => `<p class="funfact-para">${escapeHtml(p)}</p>`)
+        .join("");
+    }
   }
 
   if (prevSheetBtn) {
