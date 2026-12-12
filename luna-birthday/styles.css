@@ -2452,9 +2452,9 @@ body.theme-midnight .music-fab {
 .wrapped-stat-grid,.wrapped-eyebrow,.wrapped-brand-row,.wrapped-hud-counter{display:none}
 .pw-wrap{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .pw-top{font:800 15px "Plus Jakarta Sans",sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);margin:0}
-.pw-frame{width:min(64vw,240px);aspect-ratio:4/5;padding:5px;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3));box-shadow:0 0 40px rgba(236,72,153,.35)}
+.pw-frame{width:min(64vw,240px);aspect-ratio:4/5;padding:5px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3));box-shadow:0 0 40px rgba(236,72,153,.35)}
 .pw-frame.pw-square{aspect-ratio:1/1;width:min(52vw,200px)}
-.pw-frame svg,.pw-cover{width:100%;height:100%;border-radius:10px;background:rgba(20,12,44,.9);display:block}
+.pw-frame svg,.pw-frame img.pw-photo,.pw-cover{width:100%;height:100%;border-radius:10px;background:rgba(20,12,44,.9);display:block;object-fit:cover;object-position:center}
 .pw-cover{display:grid;place-items:center;font-size:64px;overflow:hidden}
 .pw-cover img{width:100%;height:100%;object-fit:cover}
 .pw-name{font:800 26px/1.15 "Plus Jakarta Sans",sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);margin:2px 0 0}
